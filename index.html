@@ -1,0 +1,211 @@
+<title>Pruebas y Validación Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: guía de estudio en una columna + maqueta de portafolio dentro de un marco de navegador + checklist */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#14213d; --muted:#51607a; --line:#d8dfeb;
+  --accent:#1f4fd8; --accent-soft:#e3eafc; --ok:#1b7f4b; --warn:#b4540a;
+  --font-d:'Space Grotesk',system-ui,sans-serif; --font-b:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1524; --surface:#16203a; --fg:#e8edf8; --muted:#a3b0c9; --line:#2a3757;
+  --accent:#7d9cff; --accent-soft:#1d2b52; --ok:#5fd193; --warn:#f0a35e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1524; --surface:#16203a; --fg:#e8edf8; --muted:#a3b0c9; --line:#2a3757;
+  --accent:#7d9cff; --accent-soft:#1d2b52; --ok:#5fd193; --warn:#f0a35e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-b);font-size:16px;line-height:1.6;
+  padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1,h2,h3{font-family:var(--font-d);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem)}
+h2{font-size:1.6rem;margin-bottom:8px}
+h3{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.lead{color:var(--muted);max-width:65ch;margin-top:12px}
+header{display:flex;flex-direction:column;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:24px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--muted);font-size:.92rem;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card .tag{font-size:.75rem;font-weight:600;color:var(--accent);background:var(--accent-soft);align-self:flex-start;padding:2px 8px;border-radius:4px}
+.card p{color:var(--muted);font-size:.95rem}
+.card b{color:var(--fg)}
+.why{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.why ul{margin:0;padding-left:20px;color:var(--muted)}
+.why li{margin-bottom:4px}
+.why li b{color:var(--fg)}
+/* browser frame */
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin-top:16px}
+.bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--muted);opacity:.5}
+.url{flex:1;min-width:0;font-size:.82rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-nav{display:flex;flex-wrap:wrap;gap:4px 20px;padding:14px 24px;border-bottom:1px solid var(--line);font-weight:600;font-size:.92rem}
+.site-nav a{color:var(--fg);text-decoration:none}.site-nav a:hover{color:var(--accent)}
+.site-nav .brand{font-family:var(--font-d);margin-right:auto;color:var(--accent)}
+.site-sec{padding:28px 24px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.site-sec:last-child{border-bottom:0}
+.site-hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;background:var(--accent-soft);border:2px dashed var(--accent);display:grid;place-items:center;font-size:.7rem;color:var(--accent);text-align:center;padding:8px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:.88rem}
+.skill{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-size:.9rem}
+.skill div{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.skill i{display:block;height:100%;background:var(--accent)}
+.job{display:flex;flex-direction:column}.job span{color:var(--muted);font-size:.88rem}
+form{display:grid;gap:10px;max-width:420px}
+label{font-size:.85rem;font-weight:600}
+input,textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:10px 16px;cursor:pointer;justify-self:start}
+.msg{font-size:.88rem;color:var(--ok)}
+.placeholder{background:var(--accent-soft);border-radius:3px;padding:0 4px}
+/* checklist */
+.checks{display:flex;flex-direction:column;gap:0;margin-top:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.check{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:14px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.check b{font-weight:600}.check small{grid-column:2;color:var(--muted);font-size:.88rem}
+.progress{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600}
+.progress div{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+/* notes */
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.notes ol{margin:0;padding-left:20px;color:var(--muted)}.notes li{margin-bottom:6px}.notes li b{color:var(--fg)}
+footer{color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:16px}
+@media(prefers-reduced-motion:reduce){.progress i{transition:none}}
+@media(max-width:520px){.skill{grid-template-columns:1fr}}
+</style>
+
+<main>
+<header>
+  <span class="eyebrow">Diseño y Desarrollo Web · 3.º C y 3.º D</span>
+  <h1>Pruebas y validación de una página web</h1>
+  <p class="lead">Qué se revisa antes de publicar un sitio, por qué importa, y cómo se aplica a un portafolio personal interactivo.</p>
+  <div class="meta"><span>Actividad asincrónica · 27 al 30 de noviembre de 2026</span><span>Docente: MSc. Patricia Soria</span><span>Estudiante: Luis Carcelen</span></div>
+</header>
+
+<section>
+  <h2>¿Qué significa cada término?</h2>
+  <p class="lead">Seis revisiones que se hacen antes de publicar. Cada una responde a una pregunta distinta.</p>
+  <div class="grid">
+    <article class="card"><span class="tag">¿Funciona?</span><h3>Pruebas de funcionamiento</h3>
+      <p>Comprobar que todo lo que la página promete hace lo que debe: los enlaces abren, los botones responden, el formulario valida los datos, el menú funciona y la página se ve bien en celular, tableta y computadora, y en varios navegadores (Chrome, Edge, Firefox).</p></article>
+    <article class="card"><span class="tag">¿Está bien escrito?</span><h3>Validación</h3>
+      <p>Revisar que el código HTML y CSS cumpla las reglas del estándar. Se usa el validador del W3C (validator.w3.org): señala etiquetas sin cerrar, atributos incorrectos o estructura mal anidada. También incluye validar los datos que escribe el usuario en un formulario.</p></article>
+    <article class="card"><span class="tag">¿Es rápida?</span><h3>Tiempo de carga</h3>
+      <p>Cuántos segundos tarda la página en mostrarse. Se mejora comprimiendo imágenes, usando formatos livianos (WebP), reduciendo archivos de CSS y JavaScript, y evitando videos o fuentes innecesarios. Se mide con herramientas como PageSpeed Insights o Lighthouse. Una página que tarda más de 3 segundos hace que muchos visitantes se vayan.</p></article>
+    <article class="card"><span class="tag">¿Está completa?</span><h3>Integridad</h3>
+      <p>Que el contenido y los archivos lleguen completos y sin alteraciones: no hay enlaces rotos, imágenes que no cargan ni archivos dañados, y la información no se modifica sin autorización. Si el sitio usa archivos externos, se puede verificar con una huella (hash) o con el atributo <code>integrity</code> de HTML.</p></article>
+    <article class="card"><span class="tag">¿Es segura?</span><h3>Seguridad</h3>
+      <p>Proteger la página y a sus visitantes: usar HTTPS (candado en el navegador), no pedir datos que no se necesitan, validar lo que escribe el usuario para evitar código malicioso, mantener actualizados los programas y usar contraseñas fuertes en el hosting y en el panel de administración.</p></article>
+    <article class="card"><span class="tag">¿Es legal?</span><h3>Derechos de autor</h3>
+      <p>Usar solo imágenes, música, textos, fuentes e íconos propios, de dominio público o con licencia que lo permita (por ejemplo Creative Commons), y citar al autor cuando la licencia lo pida. Copiar sin permiso puede traer reclamos, el retiro de la página o sanciones.</p></article>
+  </div>
+</section>
+
+<section>
+  <h2>¿Por qué es importante comprobar el funcionamiento, la seguridad y los derechos de autor antes de publicar?</h2>
+  <div class="why">
+    <p>Una vez que la página es pública, cualquiera puede verla y cualquier error se vuelve visible. Revisar antes evita problemas que después cuestan más tiempo y dinero.</p>
+    <ul>
+      <li><b>Funcionamiento:</b> un botón o formulario que no responde hace que el visitante abandone el sitio y pierda confianza.</li>
+      <li><b>Seguridad:</b> una página sin protección puede exponer los datos de quienes la usan, ser hackeada o usada para engañar a otras personas.</li>
+      <li><b>Derechos de autor:</b> usar material ajeno sin permiso es una falta legal y ética, y puede obligar a retirar el sitio.</li>
+      <li><b>Imagen profesional:</b> en un portafolio o currículum, una página rota o lenta habla mal de quien la creó.</li>
+    </ul>
+    <p>En resumen: probar antes de publicar protege al usuario, protege al autor y garantiza que el sitio cumpla su objetivo.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Mi diseño: Opción 1, portafolio personal / currículum interactivo</h2>
+  <p class="lead">Contiene quién soy, mis habilidades, mi experiencia laboral y un formulario de contacto. Los textos resaltados son de ejemplo: cámbialos por tus datos.</p>
+  <div class="frame">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">https://luiscarcelen.github.io/portafolio</div></div>
+    <nav class="site-nav"><span class="brand">Luis Carcelen</span><a href="#quien">Quién soy</a><a href="#habilidades">Habilidades</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a></nav>
+    <div class="site-sec" id="quien">
+      <div class="site-hero"><div class="avatar">Tu foto propia</div>
+        <div><h3>Luis Carcelen</h3>
+        <p><span class="placeholder">Estudiante de bachillerato técnico en Diseño y Desarrollo Web</span>. Me gusta crear páginas claras, rápidas y fáciles de usar.</p></div></div>
+    </div>
+    <div class="site-sec" id="habilidades">
+      <h3>Habilidades</h3>
+      <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Diseño responsive</span><span class="chip">Trabajo en equipo</span></div>
+      <div class="skill">HTML<div><i style="width:80%"></i></div></div>
+      <div class="skill">CSS<div><i style="width:70%"></i></div></div>
+      <div class="skill">Diseño gráfico<div><i style="width:60%"></i></div></div>
+    </div>
+    <div class="site-sec" id="experiencia">
+      <h3>Experiencia</h3>
+      <div class="job"><b><span class="placeholder">Proyecto o práctica</span> · Colegio</b><span>2026 · Diseño de una página web de práctica con portafolio y formulario.</span></div>
+      <div class="job"><b><span class="placeholder">Otra experiencia</span></b><span>Año · Describe en una línea lo que hiciste.</span></div>
+    </div>
+    <div class="site-sec" id="contacto">
+      <h3>Contacto</h3>
+      <form id="contactForm" novalidate>
+        <div><label for="n">Nombre</label><input id="n" required autocomplete="name"></div>
+        <div><label for="c">Correo</label><input id="c" type="email" required autocomplete="email"></div>
+        <div><label for="m">Mensaje</label><textarea id="m" rows="3" required></textarea></div>
+        <button class="primary" type="submit">Enviar mensaje</button>
+        <p class="msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Lista de verificación aplicada a mi portafolio</h2>
+  <p class="lead">Marca cada prueba cuando la hayas hecho en tu página.</p>
+  <div class="progress"><span id="pc">0 de 12</span><div><i id="pb"></i></div></div>
+  <div class="checks" id="checks">
+    <label class="check"><input type="checkbox"><b>Funcionamiento: enlaces y menú</b><small>Todos los enlaces del menú llevan a su sección.</small></label>
+    <label class="check"><input type="checkbox"><b>Funcionamiento: formulario</b><small>Avisa si falta el nombre, el correo o el mensaje.</small></label>
+    <label class="check"><input type="checkbox"><b>Funcionamiento: pantallas y navegadores</b><small>Se ve bien en celular y computadora, y en Chrome y otro navegador.</small></label>
+    <label class="check"><input type="checkbox"><b>Validación: HTML</b><small>Pasé el código por validator.w3.org sin errores.</small></label>
+    <label class="check"><input type="checkbox"><b>Validación: CSS</b><small>Pasé el CSS por jigsaw.w3.org/css-validator.</small></label>
+    <label class="check"><input type="checkbox"><b>Tiempo de carga</b><small>Imágenes comprimidas; PageSpeed Insights o Lighthouse sin alertas graves.</small></label>
+    <label class="check"><input type="checkbox"><b>Integridad: enlaces rotos</b><small>No hay imágenes que fallen ni enlaces que den error 404.</small></label>
+    <label class="check"><input type="checkbox"><b>Integridad: contenido completo</b><small>Están las cuatro secciones: quién soy, habilidades, experiencia y contacto.</small></label>
+    <label class="check"><input type="checkbox"><b>Seguridad: HTTPS</b><small>La dirección empieza con https:// y muestra el candado.</small></label>
+    <label class="check"><input type="checkbox"><b>Seguridad: datos personales</b><small>No publico cédula, dirección exacta ni contraseñas; el formulario pide solo lo necesario.</small></label>
+    <label class="check"><input type="checkbox"><b>Derechos de autor: imágenes</b><small>Mi foto es propia y las demás imágenes son libres o con licencia.</small></label>
+    <label class="check"><input type="checkbox"><b>Derechos de autor: fuentes y créditos</b><small>Las fuentes, íconos y textos son propios o están citados.</small></label>
+  </div>
+</section>
+
+<section>
+  <h2>Resumen para el cuaderno</h2>
+  <div class="notes">
+    <p><b>Tema:</b> Pruebas y validación de la página web.</p>
+    <ol>
+      <li><b>Pruebas de funcionamiento:</b> comprobar que enlaces, botones y formularios hagan lo que deben.</li>
+      <li><b>Validación:</b> revisar que el código HTML y CSS cumpla el estándar (validador del W3C).</li>
+      <li><b>Tiempo de carga:</b> qué tan rápido se muestra la página; se mejora comprimiendo imágenes y archivos.</li>
+      <li><b>Integridad:</b> que el contenido llegue completo y sin cambios, sin enlaces rotos ni archivos dañados.</li>
+      <li><b>Seguridad:</b> proteger la página y los datos con HTTPS, validación de entradas y contraseñas fuertes.</li>
+      <li><b>Derechos de autor:</b> usar solo material propio, libre o con licencia, y citar al autor.</li>
+    </ol>
+    <p><b>Importancia:</b> probar antes de publicar evita errores visibles, protege a los usuarios y evita problemas legales.</p>
+    <p><b>Diseño elegido:</b> portafolio personal / currículum interactivo (quién soy, habilidades, experiencia, formulario de contacto).</p>
+  </div>
+</section>
+
+<footer>Videos de referencia: “¿Sabes qué es la prueba de validación?” y “Validación y Pruebas” (YouTube).</footer>
+</main>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('#checks input'),pc=document.getElementById('pc'),pb=document.getElementById('pb');
+  function upd(){var n=0;boxes.forEach(function(b){if(b.checked)n++});pc.textContent=n+' de '+boxes.length;pb.style.width=(n/boxes.length*100)+'%'}
+  boxes.forEach(function(b){b.addEventListener('change',upd)});upd();
+  var f=document.getElementById('contactForm'),m=document.getElementById('formMsg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('n').value.trim(),c=document.getElementById('c').value.trim(),t=document.getElementById('m').value.trim();
+    m.style.color='var(--warn)';
+    if(!n||!t){m.textContent='Completa tu nombre y el mensaje.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){m.textContent='Escribe un correo válido, por ejemplo nombre@correo.com.';return}
+    m.style.color='var(--ok)';m.textContent='Datos validados. En un sitio real, aquí se enviaría el mensaje.';
+  });
+})();
+</script>
